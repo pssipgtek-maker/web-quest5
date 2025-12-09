@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-квест: Код Цвета</title>
+    <style>
+        :root {
+            --primary-color: #4A90E2; /* Яркий синий, как у многих дизайн-инструментов */
+            --dark-color: #333;
+            --light-gray-color: #f4f4f4;
+            --medium-gray-color: #eaeaea;
+            --text-color: #555;
+            --white-color: #fff;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: var(--white-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: var(--white-color);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--medium-gray-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary-color);
+        }
+
+        /* --- Sections --- */
+        .quest-section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--light-gray-color);
+        }
+        
+        .quest-section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        h4 {
+            font-size: 1.4rem;
+            color: var(--dark-color);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p, li {
+            font-size: 1.1rem;
+        }
+        
+        strong {
+            color: var(--dark-color);
+        }
+
+        /* --- Special Blocks --- */
+        .role-card {
+            background-color: var(--light-gray-color);
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        .resource-list li {
+            margin-bottom: 10px;
+        }
+        
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        .btn-download {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            padding: 12px 25px;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .btn-download:hover {
+            background-color: #357ABD;
+            text-decoration: none;
+        }
+        
+        /* --- Evaluation Table --- */
+        .evaluation-table-wrapper {
+            overflow-x: auto;
+            margin-top: 30px;
+        }
+        
+        .evaluation-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        
+        .evaluation-table th, .evaluation-table td {
+            border: 1px solid var(--medium-gray-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        .evaluation-table thead th {
+            background-color: var(--dark-color);
+            color: var(--white-color);
+            font-weight: 600;
+        }
+        
+        .evaluation-table tbody tr:nth-child(even) {
+            background-color: var(--light-gray-color);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            background: var(--dark-color);
+            color: var(--light-gray-color);
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+            }
+            .logo {
+                margin-bottom: 1rem;
+            }
+            nav ul li {
+                margin: 0 10px;
+            }
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">Код Цвета</a>
+            <nav>
+                <ul>
+                    <li><a href="#introduction">Введение</a></li>
+                    <li><a href="#task">Задание</a></li>
+                    <li><a href="#process">Процесс</a></li>
+                    <li><a href="#resources">Ресурсы</a></li>
+                    <li><a href="#evaluation">Оценка</a></li>
+                    <li><a href="#conclusion">Заключение</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="introduction" class="quest-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>1. Введение</h2>
+                </div>
+                <h3>Добро пожаловать, дизайнеры!</h3>
+                <p>Вы — команда креативного бренд-агентства "Векторное Решение". Сегодня к вам обратился новый амбициозный клиент — сеть городских кофеен <strong>"Зерно & Пиксель"</strong>. Они открывают несколько точек и хотят, чтобы их бренд был свежим, современным и запоминающимся.</p>
+                <p>Проблема в том, что у них нет фирменного стиля. Они прислали вам только логотип в в виде карандашного наброска и несколько фотографий-референсов, которые им нравятся (атмосфера лофта, зелень, натуральные материалы).</p>
+                <p>Ваша миссия — разработать для "Зерна & Пикселя" полноценную цветовую идентичность, которая отразит их концепцию и будет технически безупречно подготовлена для дальнейшего использования в полиграфии и вебе. От успеха этой миссии зависит репутация вашего агентства!</p>
+            </div>
+        </section>
+
+        <section id="task" class="quest-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>2. Задание</h2>
+                </div>
+                <p>Вашей команде необходимо создать и представить <strong>"Гайд по фирменным цветам" (Color Brand Guide)</strong> для кофейни "Зерно & Пиксель".</p>
+                <p>Итоговый продукт — это один документ в формате PDF (экспортированный из Illustrator), который должен включать в себя:</p>
+                <ol>
+                    <li><strong>Основную палитру:</strong> 4-5 главных фирменных цветов.</li>
+                    <li><strong>Расширенную палитру:</strong> Оттенки и тени (Tints & Shades) для каждого основного цвета, созданные с помощью инструментов Illustrator.</li>
+                    <li><strong>Обоснование выбора:</strong> Краткое описание (2-3 предложения), почему именно эти цвета подходят концепции "Зерно & Пиксель" (например, связь с природой, энергией, уютом).</li>
+                    <li><strong>Примеры использования:</strong> Несколько простых макетов, демонстрирующих применение палитры:
+                        <ul>
+                            <li>Раскрашенный логотип.</li>
+                            <li>Дизайн бумажного стаканчика для кофе.</li>
+                            <li>Шаблон поста для социальных сетей.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="process" class="quest-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>3. Процесс и Роли</h2>
+                </div>
+                <p>Для выполнения задания ваша команда (2-3 человека) разделится на роли. Если вы работаете в одиночку, вам предстоит примерить на себя каждую из них последовательно.</p>
+                
+                <h3>Роли</h3>
+                <div class="role-card">
+                    <h4>1. Арт-директор (стратег)</h4>
+                    <ul>
+                        <li><strong>Задача:</strong> Определить общую концепцию и настроение палитры. Найти вдохновение и создать базовую гармонию.</li>
+                        <li><strong>Инструменты:</strong> Adobe Color, Pinterest, ваш мозг.</li>
+                        <li><strong>Действия:</strong> Изучает референсы клиента; используя Adobe Color, создает несколько вариантов гармоничных палитр; выбирает одну финальную палитру и объясняет команде свой выбор, опираясь на психологию цвета; передает HEX/RGB коды основной палитры Технологу Цвета.</li>
+                    </ul>
+                </div>
+                <div class="role-card">
+                    <h4>2. Технолог Цвета (мастер инструментов)</h4>
+                    <ul>
+                        <li><strong>Задача:</strong> Технически грамотно реализовать палитру в Adobe Illustrator.</li>
+                        <li><strong>Инструменты:</strong> Панели "Образцы", "Направляющая по цвету", функция "Перекрасить графику".</li>
+                        <li><strong>Действия:</strong> Создает в Illustrator новый документ; в панели "Образцы" создает основные цвета как "глобальные"; используя "Направляющую по цвету", создает расширенную палитру; группирует все цвета и готовит файл для Визуализатора.</li>
+                    </ul>
+                </div>
+                <div class="role-card">
+                    <h4>3. Дизайнер-визуализатор (практик)</h4>
+                    <ul>
+                        <li><strong>Задача:</strong> Применить созданную палитру на реальных макетах и собрать финальный гайд.</li>
+                        <li><strong>Инструменты:</strong> Инструменты выделения, "Пипетка", панель "Образцы", монтажные области.</li>
+                        <li><strong>Действия:</strong> Раскрашивает логотип; экспериментирует с сочетаниями на макетах; использует "Перекрасить графику" для быстрых примерок; собирает все элементы в единый презентационный гайд.</li>
+                    </ul>
+                </div>
+                
+                <h3>Этапы работы</h3>
+                <ol>
+                    <li><strong>Брифинг (10 мин):</strong> Вся команда изучает задание и референсы.</li>
+                    <li><strong>Индивидуальная работа по ролям (40-50 мин):</strong> Каждый выполняет свою часть, используя предложенные ресурсы.</li>
+                    <li><strong>Синхронизация и сборка (20 мин):</strong> Команда объединяет результаты.</li>
+                    <li><strong>Финальная презентация:</strong> Экспорт в PDF и сдача проекта.</li>
+                </ol>
+            </div>
+        </section>
+        
+        <section id="resources" class="quest-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>4. Ресурсы</h2>
+                </div>
+                
+                <h4>Для Арт-директора (вдохновение и теория):</h4>
+                <ul class="resource-list">
+                    <li><a href="https://color.adobe.com/" target="_blank">Adobe Color</a> — главный инструмент для создания и исследования палитр.</li>
+                    <li><a href="https://medium.com/@wowgroup/%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F-%D1%86%D0%B2%D0%B5%D1%82%D0%B0-%D0%B2-%D0%B1%D1%80%D0%B5%D0%BD%D0%B4%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B8-3dbd3d1576e0" target="_blank">Статья о психологии цвета в брендинге</a> — для обоснования выбора.</li>
+                    <li><a href="https://pinterest.com/" target="_blank">Pinterest</a> — для поиска визуальных референсов.</li>
+                </ul>
+
+                <h4>Для Технолога Цвета (технические руководства):</h4>
+                <ul class="resource-list">
+                    <li><a href="https://www.youtube.com/watch?v=MeMSHYl7ep8" target="_blank">Видео: Работа с панелью "Направляющая по цвету" (Color Guide)</a></li>
+                    <li><a href="https://helpx.adobe.com/ru/illustrator/using/using-creating-swatches.html" target="_blank">Официальная справка Adobe: Использование и создание образцов</a> (прочитайте про "глобальные образцы").</li>
+                    <li><a href="https://www.youtube.com/watch?v=jiMzaV3OVZ8" target="_blank">Видео: Как работают глобальные цвета (Global Colors)</a></li>
+                </ul>
+                
+                <h4>Для Дизайнера-визуализатора (практика и применение):</h4>
+                <ul class="resource-list">
+                    <li><a href="https://www.youtube.com/watch?v=tgt8BWhSxkA&t=23s" target="_blank">Видео: Мощный инструмент "Перекрасить графику" (Recolor Artwork)</a></li>
+                    <li><a href="https://helpx.adobe.com/ru/illustrator/using/recolor-artwork.html" target="_blank">Официальная справка Adobe: Перекрашивание графических объектов</a></li>
+                </ul>
+                
+                <h4>Материалы для работы:</h4>
+                <a href="https://drive.google.com/drive/folders/1cE_D0P1xXVb7xI4VbEgJ-GqYilRk0oCM?usp=sharing" class="btn-download" target="_blank">Скачать материалы</a>
+            </div>
+        </section>
+        
+        <section id="evaluation" class="quest-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>5. Оценивание</h2>
+                </div>
+                <p>Ваша работа будет оценена по следующим критериям (максимум — 40 баллов):</p>
+                <div class="evaluation-table-wrapper">
+                    <table class="evaluation-table">
+                        <thead>
+                            <tr>
+                                <th>Критерий</th>
+                                <th>Низкий уровень (0-4 балла)</th>
+                                <th>Средний уровень (5-7 баллов)</th>
+                                <th>Высокий уровень (8-10 баллов)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Гармония и концепция палитры</strong></td>
+                                <td>Цвета подобраны случайно, не сочетаются друг с другом и не соответствуют концепции.</td>
+                                <td>Цвета в целом гармоничны, но слабо отражают идею кофейни.</td>
+                                <td>Палитра гармонична, оригинальна и идеально передает атмосферу "Зерна & Пикселя". Выбор обоснован.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Техническое исполнение в AI</strong></td>
+                                <td>Цвета не являются глобальными, палитра оттенков отсутствует или создана вручную.</td>
+                                <td>Основные цвета созданы, но не все являются глобальными. Палитра оттенков создана, но не через Color Guide.</td>
+                                <td>Все основные цвета — глобальные. Расширенная палитра создана с помощью Color Guide. Образцы аккуратно сгруппированы.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Применение и визуализация</strong></td>
+                                <td>Макетам не хватает контраста, цвета применены хаотично.</td>
+                                <td>Макетам не хватает контраста, цвета применены хаотично.</td>
+                                <td>Цвета на макетах применены грамотно, создают приятный визуальный баланс. Логотип и другие элементы выглядят привлекательно.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Полнота и оформление гайда</strong></td>
+                                <td>В итоговом документе отсутствуют некоторые обязательные элементы (например, обоснование).</td>
+                                <td>Все элементы на месте, но оформление неаккуратное, текст и графика плохо скомпонованы.</td>
+                                <td>Гайд выглядит профессионально, все элементы на месте, информация легко читается.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                 <ul>
+                    <li><strong>35-40 баллов:</strong> Отлично! Ваше агентство получает контракт!</li>
+                    <li><strong>25-34 балла:</strong> Хорошо. Клиент доволен, но просит внести правки.</li>
+                    <li><strong>&lt; 25 баллов:</strong> Требуется доработка. Концепцию нужно пересмотреть.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="conclusion" class="quest-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>6. Заключение</h2>
+                </div>
+                <p>Поздравляем, команда "Векторное Решение"! Вы прошли путь от пустого брифа до готового цветового решения для бренда.</p>
+                <p>В ходе этой миссии вы научились:</p>
+                <ul>
+                    <li>Искать вдохновение и создавать гармоничные палитры с помощью Adobe Color.</li>
+                    <li>Правильно организовывать работу с цветом в Illustrator: создавать глобальные образцы, использовать панель "Направляющая по цвету".</li>
+                    <li>Быстро примерять и изменять цвета на сложных объектах с помощью функции "Перекрасить графику".</li>
+                    <li>Думать не только о красоте, но и о технической стороне и применении цвета в дизайне.</li>
+                </ul>
+                <p>Эти навыки — основа работы любого профессионального дизайнера. Теперь вы готовы браться за более сложные и интересные проекты!</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Веб-квест создан для образовательных целей. Предназначен для использования при изучении предмета "Компьютерная графика". Автор Курилина Е.М. &copy; 2024</p>
+        </div>
+    </footer>
+
+</body>
+</html>
